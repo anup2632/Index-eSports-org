@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDX Esports - Store</title>
+
+<style>
+/* RESET */
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{ font-family: Arial; background:#000; color:white; }
+
+/* RED GLOW BACKGROUND */
+body::before{
+  content:"";
+  position:fixed; width:100%; height:100%;
+  background:radial-gradient(circle, rgba(255,0,0,0.08), transparent);
+  z-index:-1;
+}
+
+/* NAVBAR */
+header{ display:flex; justify-content:space-between; align-items:center; padding:15px 40px; background:rgba(0,0,0,0.9); border-bottom:2px solid red; }
+header img{ height:45px; }
+nav a{ color:white; margin-left:25px; text-decoration:none; font-weight:bold; position:relative; }
+nav a::after{ content:""; width:0; height:2px; background:red; position:absolute; bottom:-5px; left:0; transition:0.3s; }
+nav a:hover::after{ width:100%; }
+
+/* HERO */
+.hero{ text-align:center; padding:70px 20px; }
+.hero h1{ font-size:45px; color:red; text-shadow:0 0 20px red; }
+.hero p{ margin-top:10px; color:#fff; font-size:18px; }
+
+/* PRODUCTS GRID */
+.products{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; padding:40px 20px; }
+.product{ background:linear-gradient(145deg,#111,#000); padding:20px; border-radius:15px; text-align:center; border:1px solid #222; transition:0.4s; }
+.product:hover{ transform:scale(1.05); box-shadow:0 0 25px red; }
+.product img{ width:100%; border-radius:10px; }
+.product h3{ margin:10px 0; color:red; }
+.product p{ margin:5px 0; }
+select{ margin-top:5px; padding:5px; border-radius:5px; background:#111; color:white; border:1px solid red; }
+
+/* BUTTONS */
+.btn{ margin-top:10px; padding:10px 18px; border:none; background:red; color:white; cursor:pointer; border-radius:5px; transition:0.3s; }
+.btn:hover{ background:black; color:red; box-shadow:0 0 15px red; }
+
+/* CART POPUP */
+#cartPopup{ position:fixed; top:0; right:-400px; width:350px; height:100%; background:#111; border-left:2px solid red; padding:20px; transition:0.4s; z-index:999; overflow-y:auto; }
+#cartPopup h2{ color:red; margin-bottom:15px; }
+.cartItem{ display:flex; justify-content:space-between; margin-bottom:10px; }
+.cartItem button{ background:none; border:none; color:red; cursor:pointer; }
+
+/* CART QUANTITY */
+.cartQty{ display:flex; gap:5px; align-items:center; }
+
+/* CHECKOUT BUTTON */
+#cartPopup .checkoutBtn{ width:100%; padding:10px; background:red; color:white; border:none; border-radius:5px; cursor:pointer; margin-top:20px; }
+#cartPopup .checkoutBtn:hover{ background:black; color:red; box-shadow:0 0 15px red; }
+
+/* FOOTER */
+footer{ text-align:center; padding:20px; background:#000; border-top:2px solid red; }
+
+/* MOBILE */
+@media(max-width:500px){ header{ flex-direction:column; gap:10px; } }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <img src="logo.png">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="team.html">Team</a>
+    <a href="store.html">Store</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>INDX STORE 🛒</h1>
+  <p>Represent the squad. Wear the legacy.</p>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+
+  <!-- JERSEY -->
+  <div class="product">
+    <img src="jersey.jpg">
+    <h3>INDX Jersey</h3>
+    <p>₹499</p>
+    <label>Size:</label>
+    <select id="sizeJersey">
+      <option value="S">S</option>
+      <option value="M">M</option>
+      <option value="L">L</option>
+      <option value="XL">XL</option>
+    </select>
+    <div class="cartQty">
+      <button onclick="decreaseQty('INDX Jersey')">-</button>
+      <span id="qty-INDX Jersey">1</span>
+      <button onclick="increaseQty('INDX Jersey')">+</button>
+    </div>
+    <button class="btn" onclick="addToCart('INDX Jersey',499,document.getElementById('sizeJersey').value)">Add to Cart</button>
+    <button class="btn" onclick="buyNow('INDX Jersey',499,document.getElementById('sizeJersey').value)">Buy Now</button>
+  </div>
+
+  <!-- BADGE -->
+  <div class="product">
+    <img src="badge.png">
+    <h3>Team Badge</h3>
+    <p>₹199</p>
+    <div class="cartQty">
+      <button onclick="decreaseQty('Team Badge')">-</button>
+      <span id="qty-Team Badge">1</span>
+      <button onclick="increaseQty('Team Badge')">+</button>
+    </div>
+    <button class="btn" onclick="addToCart('Team Badge',199,'Standard')">Add to Cart</button>
+    <button class="btn" onclick="buyNow('Team Badge',199,'Standard')">Buy Now</button>
+  </div>
+
+</section>
+
+<!-- CART POPUP -->
+<div id="cartPopup">
+  <h2>🛒 Your Cart</h2>
+  <div id="cartItems"></div>
+  <p id="cartTotal" style="margin-top:10px;"></p>
+  <button class="checkoutBtn" onclick="checkoutCart()">Confirm Purchase</button>
+</div>
+
+<!-- CART TOGGLE BUTTON -->
+<div style="position:fixed; top:20px; right:20px;">
+  <button class="btn" onclick="toggleCart()">View Cart</button>
+</div>
+
+<footer>
+  <p>© 2026 INDX Esports</p>
+</footer>
+
+<script>
+let cart = {};
+function increaseQty(name){
+  let el = document.getElementById(`qty-${name}`);
+  let val = parseInt(el.innerText);
+  el.innerText = val + 1;
+}
+function decreaseQty(name){
+  let el = document.getElementById(`qty-${name}`);
+  let val = parseInt(el.innerText);
+  if(val>1) el.innerText = val -1;
+}
+
+function addToCart(name, price, size){
+  let qty = parseInt(document.getElementById(`qty-${name}`).innerText);
+  if(cart[name]){
+    cart[name].qty += qty;
+  } else {
+    cart[name] = {price, qty, size};
+  }
+  updateCartUI();
+  alert(name + " added to cart 🛒");
+}
+
+function buyNow(name, price, size){
+  cart = {};
+  let qty = parseInt(document.getElementById(`qty-${name}`).innerText);
+  cart[name] = {price, qty, size};
+  updateCartUI();
+  toggleCart();
+  alert("Proceed to confirm your purchase 👏");
+}
+
+function toggleCart(){
+  let popup = document.getElementById('cartPopup');
+  if(popup.style.right === '0px'){ popup.style.right = '-400px'; }
+  else{ popup.style.right = '0px'; }
+}
+
+function updateCartUI(){
+  let container = document.getElementById('cartItems');
+  container.innerHTML = '';
+  let total = 0;
+  for(let name in cart){
+    let item = cart[name];
+    total += item.price * item.qty;
+    container.innerHTML += `<div class="cartItem">
+      ${name} (${item.size}) x ${item.qty} - ₹${item.price * item.qty} 
+      <button onclick="removeItem('${name}')">❌</button>
+    </div>`;
+  }
+  document.getElementById('cartTotal').innerText = 'Total: ₹' + total;
+}
+
+function removeItem(name){
+  delete cart[name];
+  updateCartUI();
+}
+
+function checkoutCart(){
+  if(Object.keys(cart).length === 0){ alert("Cart is empty 😶"); return; }
+  let summary = "🛒 Order Summary:\n\n";
+  let total = 0;
+  for(let name in cart){
+    let item = cart[name];
+    summary += `${name} (${item.size}) x ${item.qty} - ₹${item.price * item.qty}\n`;
+    total += item.price * item.qty;
+  }
+  summary += `\nTotal: ₹${total}`;
+  alert(summary + "\n\nThank you for your order! (This is a demo on-site store)");
+}
+</script>
+
+</body>
+</html>

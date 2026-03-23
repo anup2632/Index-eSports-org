@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDX Esports - Team</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial;
+  background:#000;
+  color:white;
+}
+
+/* RED GLOW */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle, rgba(255,0,0,0.08), transparent);
+  z-index:-1;
+}
+
+/* NAVBAR */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:rgba(0,0,0,0.9);
+  border-bottom:2px solid red;
+}
+
+header img{
+  height:45px;
+}
+
+nav a{
+  color:white;
+  margin-left:25px;
+  text-decoration:none;
+  font-weight:bold;
+  position:relative;
+}
+
+nav a::after{
+  content:"";
+  width:0;
+  height:2px;
+  background:red;
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  transition:0.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:80px 20px;
+}
+
+.hero h1{
+  font-size:50px;
+  color:red;
+  text-shadow:0 0 20px red;
+}
+
+/* SECTION */
+.section{
+  padding:70px 20px;
+  text-align:center;
+}
+
+.section h2{
+  color:red;
+  margin-bottom:20px;
+}
+
+/* OWNER */
+.owner{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.owner img{
+  width:200px;
+  border-radius:10px;
+  margin-right:30px;
+  transition:0.3s;
+}
+
+.owner img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px red;
+}
+
+.owner-text{
+  max-width:500px;
+  text-align:left;
+}
+
+/* PLAYERS */
+.players{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.card{
+  background:linear-gradient(145deg,#111,#000);
+  padding:15px;
+  border-radius:15px;
+  width:180px;
+  transition:0.4s;
+  border:1px solid #222;
+}
+
+.card:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px red;
+}
+
+.card img{
+  width:100%;
+  border-radius:10px;
+}
+
+.card h3{
+  margin-top:10px;
+  color:red;
+}
+
+/* SOCIAL */
+.social a{
+  margin:10px;
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.social a:hover{
+  color:red;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+  border-top:2px solid red;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <img src="logo.png">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="team.html">Team</a>
+    <a href="store.html">Store</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>OUR TEAM 🎮</h1>
+</section>
+
+<!-- TEAM INTRO -->
+<section class="section">
+  <h2>Who We Are</h2>
+  <p>
+    INDX Esports is a competitive gaming squad focused on domination,
+    teamwork, and continuous growth in the esports world.
+  </p>
+</section>
+
+<!-- OWNER -->
+<section class="section">
+  <h2>Team Owner</h2>
+
+  <div class="owner">
+    <img src="owner.png">
+
+    <div class="owner-text">
+      <p>
+        Founded by Anup Maurya, INDX Esports aims to build a strong
+        and disciplined competitive team ready to face any challenge.
+      </p>
+
+      <h3 style="margin-top:10px;">Anup Maurya</h3>
+    </div>
+  </div>
+
+</section>
+
+<!-- PLAYERS -->
+<section class="section">
+  <h2>Our Squad</h2>
+
+  <div class="players">
+
+    <div class="card">
+      <img src="player1.jpg">
+      <h3>INDX Pulse</h3>
+    </div>
+
+    <div class="card">
+      <img src="player2.jpg">
+      <h3>INDX Soul</h3>
+    </div>
+
+    <div class="card">
+      <img src="player3.jpg">
+      <h3>INDX Shadow</h3>
+    </div>
+
+    <div class="card">
+      <img src="player4.jpg">
+      <h3>INDX Raj</h3>
+    </div>
+
+    <div class="card">
+      <img src="player5.jpg">
+      <h3>INDX Shiva</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="section social">
+  <h2>Follow Us</h2>
+  <a href="https://www.youtube.com/@INDXESPORTS-q1o" target="_blank">YouTube</a>
+  <a href="https://www.instagram.com/neverending__0?igsh=MWt2bjZ1M2hhdmt6cA==" target="_blank">Instagram</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 INDX Esports</p>
+</footer>
+
+</body>
+</html>
